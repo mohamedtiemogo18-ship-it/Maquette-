@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevisBot — Formulaire de devis</title>
+<style>
+  :root { --vert: #0f5132; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f0f2f1; color: #1a1a1a; }
+  header { background: var(--vert); color: #fff; padding: 1em 2em; }
+  header h1 { margin: 0; font-size: 1.3em; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; padding: 1.5em 2em; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panneau { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 1.2em; }
+  h2 { margin-top: 0; color: var(--vert); font-size: 1.05em; }
+  textarea { width: 100%; height: 420px; font-family: ui-monospace, monospace; font-size: 0.82em; border: 1px solid #ccc; border-radius: 6px; padding: 0.8em; }
+  button { background: var(--vert); color: #fff; border: 0; border-radius: 6px; padding: 0.7em 1.4em; font-size: 1em; cursor: pointer; }
+  button:hover { background: #0c4028; }
+  #apercu { border: 0; width: 100%; height: 560px; border: 1px solid #ccc; border-radius: 6px; }
+  #erreur { color: #b02a37; font-size: 0.9em; min-height: 1.2em; margin: 0.5em 0; }
+</style>
+</head>
+<body>
+<header><h1>DevisBot — aperçu instantané du devis</h1></header>
+<main>
+  <section class="panneau">
+    <h2>1. Modifie le JSON ci-dessous</h2>
+    <textarea id="json" spellcheck="false"></textarea>
+    <p id="erreur"></p>
+    <button id="generer">Mettre à jour l'aperçu</button>
+  </section>
+  <section class="panneau">
+    <h2>2. Aperçu (Ctrl+P → PDF pour l'envoyer)</h2>
+    <iframe id="apercu" title="Aperçu du devis"></iframe>
+  </section>
+</main>
+
+<script type="module">
+import { renderDevis } from "./src/devis-render.js";
+
+const EXEMPLE = {
+  artisan: {
+    nom: "Plomberie Durand",
+    siret: "812 345 678 00019",
+    adresse: "12 rue des Lilas, 69003 Lyon",
+    email: "contact@plombieriedurand.fr",
+    tva: "franche (non assujetti)"
+  },
+  client: { nom: "Mme Sophie Martin", adresse: "5 avenue Jean Jaurès, 69007 Lyon" },
+  numero: "DEV-2025-014",
+  date: new Date().toISOString().slice(0, 10),
+  validiteJours: 30,
+  tvaTaux: 0,
+  mention: "Acompte de 30% à la commande, solde à la réception.",
+  lignes: [
+    { description: "Remplacement chauffe-eau thermodynamique 200L", quantite: 1, prixUnitaire: 1850 },
+    { description: "Main d'œuvre installation (forfait journée)", quantite: 1, prixUnitaire: 480 },
+    { description: "Évacuation ancien chauffe-eau", quantite: 1, prixUnitaire: 60 }
+  ]
+};
+
+const textarea = document.getElementById("json");
+const apercu = document.getElementById("apercu");
+const erreur = document.getElementById("erreur");
+
+function afficher() {
+  erreur.textContent = "";
+  try {
+    const devis = JSON.parse(textarea.value);
+    apercu.srcdoc = renderDevis(devis);
+  } catch (e) {
+    erreur.textContent = "JSON invalide : " + e.message;
+  }
+}
+
+textarea.value = JSON.stringify(EXEMPLE, null, 2);
+document.getElementById("generer").addEventListener("click", afficher);
+textarea.addEventListener("input", afficher);
+afficher();
+</script>
+</body>
+</html>
