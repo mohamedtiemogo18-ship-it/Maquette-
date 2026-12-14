@@ -1,0 +1,9 @@
+{
+  "name": "devisbot-app",
+  "version": "0.1.0",
+  "description": "Plateforme web DevisBot : devis, factures et relances pour artisans. Zéro dépendance.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
