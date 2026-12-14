@@ -1,0 +1,44 @@
+{
+  "factures": [
+    {
+      "numero": "FAC-2026-088",
+      "client": "SCI Les Tilleuls",
+      "email": "gestion@lestilleuls.fr",
+      "montant": 2340.0,
+      "dateEmission": "2026-11-05",
+      "datePaiement": null
+    },
+    {
+      "numero": "FAC-2026-094",
+      "client": "M. Karim Benali",
+      "email": "k.benali@example.fr",
+      "montant": 870.5,
+      "dateEmission": "2026-11-24",
+      "datePaiement": null
+    },
+    {
+      "numero": "FAC-2026-070",
+      "client": "Garage Petit & Fils",
+      "email": "facturation@garage-petit.fr",
+      "montant": 4180.0,
+      "dateEmission": "2026-10-10",
+      "datePaiement": null
+    },
+    {
+      "numero": "FAC-2026-079",
+      "client": "Boulangerie Adam",
+      "email": "contact@boulangerie-adam.fr",
+      "montant": 1520.0,
+      "dateEmission": "2026-10-28",
+      "datePaiement": "2026-11-21"
+    },
+    {
+      "numero": "FAC-2026-101",
+      "client": "Mme Sophie Martin",
+      "email": "s.martin@example.fr",
+      "montant": 399.0,
+      "dateEmission": "2026-12-08",
+      "datePaiement": null
+    }
+  ]
+}

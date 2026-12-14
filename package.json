@@ -1,0 +1,11 @@
+{
+  "name": "devisbot",
+  "version": "0.1.0",
+  "description": "Générateur de devis + relance d'impayés pour artisans. Zéro dépendance, Node 18+.",
+  "type": "module",
+  "scripts": {
+    "devis": "node src/devis.js data/exemple-devis.json",
+    "relance": "node src/relance.js data/factures.json",
+    "demo": "npm run devis && npm run relance"
+  }
+}
