@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Devis DEV-2025-014</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: Georgia, "Times New Roman", serif; color: #1a1a1a; max-width: 700px; margin: 2em auto; line-height: 1.5; }
+  header { display: flex; justify-content: space-between; border-bottom: 3px solid #0f5132; padding-bottom: 1em; }
+  .artisan { font-weight: bold; font-size: 1.15em; }
+  h1 { color: #0f5132; font-size: 1.6em; margin: 1em 0 0.2em; }
+  .ref { color: #666; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1.5em; }
+  th, td { padding: 0.6em 0.4em; text-align: left; }
+  th { border-bottom: 2px solid #0f5132; font-variant: small-caps; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) { background: #f4f7f5; }
+  tfoot td { font-weight: bold; }
+  tfoot tr.total td { border-top: 2px solid #0f5132; font-size: 1.1em; }
+  .mentions { margin-top: 2em; font-size: 0.85em; color: #444; }
+</style>
+</head>
+<body>
+<header>
+  <div class="artisan">Plomberie Durand<br>
+    <small>SIRET 812 345 678 00019<br>12 rue des Lilas, 69003 Lyon<br>contact@plombieriedurand.fr</small>
+  </div>
+  <div>
+    <div>Devis n° <strong>DEV-2025-014</strong></div>
+    <div>Date : 2025-06-12</div>
+    <div>Valable jusqu'au : 2025-07-12</div>
+  </div>
+</header>
+
+<h1>Devis</h1>
+<div class="ref">
+  À l'attention de<br>
+  <strong>Mme Sophie Martin</strong><br>
+  5 avenue Jean Jaurès, 69007 Lyon
+</div>
+
+<table>
+  <thead>
+    <tr><th>Désignation</th><th class="num">Qté</th><th class="num">P.U. HT</th><th class="num">Total HT</th></tr>
+  </thead>
+  <tbody>
+<tr>
+    <td class="desc">Remplacement chauffe-eau thermodynamique 200L</td>
+    <td class="num">1</td>
+    <td class="num">1 850,00 €</td>
+    <td class="num">1 850,00 €</td>
+  </tr>
+<tr>
+    <td class="desc">Main d&#39;œuvre installation (forfait journée)</td>
+    <td class="num">1</td>
+    <td class="num">480,00 €</td>
+    <td class="num">480,00 €</td>
+  </tr>
+<tr>
+    <td class="desc">Évacuation ancien chauffe-eau</td>
+    <td class="num">1</td>
+    <td class="num">60,00 €</td>
+    <td class="num">60,00 €</td>
+  </tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3" class="num">Total HT</td><td class="num">2 390,00 €</td></tr>
+    <tr><td colspan="3" class="num">TVA (0 % — franche (non assujetti))</td><td class="num">0,00 €</td></tr>
+    <tr class="total"><td colspan="3" class="num">Total TTC</td><td class="num">2 390,00 €</td></tr>
+  </tfoot>
+</table>
+
+<p class="mentions">
+  Acompte de 30% à la commande, solde à la réception.<br>
+  TVA franche (non assujetti).
+</p>
+</body>
+</html>
